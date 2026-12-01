@@ -370,7 +370,7 @@ struct AboutPage: View {
                     Spacer()
                     Link(L("GitHub"), destination: URL(string: "https://github.com/mdrzn/menustats")!).font(.ui(12, .semibold))
                 }
-                Text(L("Licenza MIT. Nessun dato lascia il tuo Mac.")).font(.ui(11)).foregroundStyle(Theme.tertiary)
+                Text(L("Licenza GPL-3.0. Nessun dato lascia il tuo Mac.")).font(.ui(11)).foregroundStyle(Theme.tertiary)
             }
         }
     }

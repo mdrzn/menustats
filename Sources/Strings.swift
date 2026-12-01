@@ -115,7 +115,7 @@ private let english: [String: String] = [
     "Versione %@": "Version %@",
     "Un monitor di sistema open source per la barra dei menu, pensato per chi sviluppa: risorse, app, porte, agenti AI, audio e \"tieni sveglio\" in un solo pannello.":
         "An open-source menu bar system monitor for people who build things: resources, apps, ports, AI agents, audio and keep-awake in one panel.",
-    "Licenza MIT. Nessun dato lascia il tuo Mac.": "MIT License. No data leaves your Mac.",
+    "Licenza GPL-3.0. Nessun dato lascia il tuo Mac.": "GPL-3.0 License. No data leaves your Mac.",
     // ---------------------------------------------------------------- moduli
     "Temperatura": "Temperature", "PORTE": "PORTS",
     "Automatico": "Automatic",

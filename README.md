@@ -122,4 +122,4 @@ MenuStats only contacts the Internet for things you can see and switch off:
 
 ## Credits
 
-Made by [mdrzn](https://github.com/mdrzn). MIT License.
+Made by [mdrzn](https://github.com/mdrzn). GPL-3.0-or-later, see [LICENSE](LICENSE).
