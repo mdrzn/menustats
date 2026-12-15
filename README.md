@@ -95,7 +95,11 @@ open MenuStats.app
 - `./make-screenshots.sh` and `./make-demos.sh` regenerate the images and animations above with demo data (`make-demos.sh` needs `img2webp`: `brew install webp`).
 - `./make-icon.sh` regenerates the app icon.
 
-MenuStats checks GitHub once a day for a newer release, downloads it, replaces itself in place (the old copy goes to the Trash) and restarts — never while the panel is open. Both checking and automatic installing can be turned off in *Settings → General*; with automatic installing off, the panel footer shows an *Update and restart* button.
+## Automatic updates
+
+MenuStats keeps your existing update preferences. Version 0.3 can still download this release through its previous updater. Sparkle checks GitHub daily and verifies signatures on the feed and ZIP before extraction. You can check now or change automatic checks and installation on quit in Settings → General.
+
+The first build fetches the pinned Sparkle SDK and checks its SHA-256 digest. To publish, commit the new `VERSION` and run `./prepare-release.sh` with the original key in Keychain (`app.menustats`). Attach both `MenuStats.zip` and `appcast.xml` from `dist/vX.Y.Z` to the latest stable GitHub release tagged `vX.Y.Z`. Keep a private backup of the key outside the repository.
 
 ## Experimental features — please read
 
@@ -111,7 +115,7 @@ MenuStats only contacts the Internet for things you can see and switch off:
 
 | What | Where | When |
 |---|---|---|
-| Update check and download | `api.github.com`, `github.com` | once a day; *Settings → General* |
+| Update check and download | `github.com`, `release-assets.githubusercontent.com` | once a day; *Settings → General* |
 | Public IP | `api.ipify.org` | only if you add the *Public IP* item |
 | Ping | the host you choose (default `1.1.1.1`) | only if you add the *Ping* item |
 | Speed test | Apple's servers via `networkQuality` | only when you click *Run test* |

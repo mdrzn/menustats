@@ -110,32 +110,8 @@ struct SidebarItem: View {
 
 struct Footer: View {
     @ObservedObject var m = Monitor.shared
-    @ObservedObject var updater = Updater.shared
     let accent: Color
-    var body: some View {
-        VStack(spacing: 0) {
-            if let v = updater.latest {
-                HStack(spacing: 8) {
-                    Image(systemName: "arrow.down.circle.fill").foregroundStyle(accent)
-                    VStack(alignment: .leading, spacing: 1) {
-                        Text(L("È disponibile MenuStats %@", v)).font(.ui(11, .medium))
-                        if let e = updater.error { Text(e).font(.ui(9.5)).foregroundStyle(Theme.warning).lineLimit(1) }
-                    }
-                    Spacer()
-                    if updater.installing {
-                        ProgressView().controlSize(.small)
-                        Text(L("Aggiornamento…")).font(.ui(10.5)).foregroundStyle(Theme.secondary)
-                    } else {
-                        if let url = updater.url { IconButton(symbol: "doc.text", help: L("Novità")) { NSWorkspace.shared.open(url) } }
-                        PillButton(title: L("Aggiorna e riavvia"), color: accent, prominent: true) { updater.install() }
-                    }
-                }
-                .padding(.horizontal, 12).padding(.vertical, 6)
-                .background(accent.opacity(0.1))
-            }
-            bar
-        }
-    }
+    var body: some View { bar }
 
     var bar: some View {
         HStack(spacing: 8) {

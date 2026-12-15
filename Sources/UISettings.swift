@@ -283,10 +283,11 @@ struct GeneralSettings: View {
             row(L("Avvia al login")) { Toggle("", isOn: $s.launchAtLogin).toggleStyle(.switch).labelsHidden().controlSize(.small) }
             row(L("Apri le schede con ⌥⌘1…8")) { Toggle("", isOn: Binding(get: { s.c.tabHotkeys }, set: { s.c.tabHotkeys = $0; AppDelegate.shared?.registerHotKey() }))
                 .toggleStyle(.switch).labelsHidden().controlSize(.small) }
-            row(L("Controlla gli aggiornamenti")) { Toggle("", isOn: Binding(get: { s.c.checkUpdates }, set: { s.c.checkUpdates = $0; if $0 { Updater.shared.check() } }))
+            row(L("Controlla gli aggiornamenti")) { Toggle("", isOn: Binding(get: { s.c.checkUpdates }, set: { s.c.checkUpdates = $0; Updater.shared.updater.automaticallyChecksForUpdates = $0 }))
                 .toggleStyle(.switch).labelsHidden().controlSize(.small) }
-            row(L("Installa gli aggiornamenti automaticamente")) { Toggle("", isOn: $s.c.autoInstallUpdates)
+            row(L("Installa gli aggiornamenti automaticamente")) { Toggle("", isOn: Binding(get: { s.c.autoInstallUpdates }, set: { s.c.autoInstallUpdates = $0; Updater.shared.updater.automaticallyDownloadsUpdates = $0 }))
                 .toggleStyle(.switch).labelsHidden().controlSize(.small).disabled(!s.c.checkUpdates) }
+            Button(L("Cerca aggiornamenti ora…")) { Updater.shared.check() }
             row(L("Apri il pannello con ⌥⌘M")) { Toggle("", isOn: Binding(get: { s.c.hotkeyEnabled }, set: { s.c.hotkeyEnabled = $0; AppDelegate.shared?.registerHotKey() }))
                 .toggleStyle(.switch).labelsHidden().controlSize(.small) }
         }
