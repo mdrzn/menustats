@@ -264,6 +264,7 @@ struct ThemeSwatch: View {
 }
 
 struct GeneralSettings: View {
+    @AppStorage("restartWhenIdle") private var restartWhenIdle = true
     @ObservedObject var s = Prefs.shared
     var accent: Color { s.accent }
     var body: some View {
@@ -287,6 +288,10 @@ struct GeneralSettings: View {
                 .toggleStyle(.switch).labelsHidden().controlSize(.small) }
             row(L("Installa gli aggiornamenti automaticamente")) { Toggle("", isOn: Binding(get: { s.c.autoInstallUpdates }, set: { s.c.autoInstallUpdates = $0; Updater.shared.updater.automaticallyDownloadsUpdates = $0 }))
                 .toggleStyle(.switch).labelsHidden().controlSize(.small).disabled(!s.c.checkUpdates) }
+            row(L("Riavvia dopo 30 s di inattività")) {
+                Toggle("", isOn: $restartWhenIdle).toggleStyle(.switch).labelsHidden().controlSize(.small)
+                    .disabled(!s.c.checkUpdates || !s.c.autoInstallUpdates)
+            }
             Button(L("Cerca aggiornamenti ora…")) { Updater.shared.check() }
             row(L("Apri il pannello con ⌥⌘M")) { Toggle("", isOn: Binding(get: { s.c.hotkeyEnabled }, set: { s.c.hotkeyEnabled = $0; AppDelegate.shared?.registerHotKey() }))
                 .toggleStyle(.switch).labelsHidden().controlSize(.small) }

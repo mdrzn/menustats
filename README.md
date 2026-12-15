@@ -97,7 +97,9 @@ open MenuStats.app
 
 ## Automatic updates
 
-MenuStats keeps your existing update preferences. Version 0.3 can still download this release through its previous updater. Sparkle checks GitHub daily and verifies signatures on the feed and ZIP before extraction. You can check now or change automatic checks and installation on quit in Settings → General.
+Sparkle checks GitHub daily and verifies the feed and archive signatures. Open Settings → General to change preferences or check now.
+
+MenuStats can now restart to install a verified update after 30 seconds without keyboard or mouse input, once the panel and settings are closed, Keep Awake is off and no per-app audio taps are active. Turn off idle restart to install on quit, or disable automatic downloads to review updates first.
 
 The first build fetches the pinned Sparkle SDK and checks its SHA-256 digest. To publish, commit the new `VERSION` and run `./prepare-release.sh` with the original key in Keychain (`app.menustats`). Attach both `MenuStats.zip` and `appcast.xml` from `dist/vX.Y.Z` to the latest stable GitHub release tagged `vX.Y.Z`. Keep a private backup of the key outside the repository.
 

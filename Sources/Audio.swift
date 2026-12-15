@@ -254,6 +254,7 @@ final class AppVolumeTap {
 
 // Gestisce i tap attivi: uno per app con volume diverso dal 100%
 final class AppVolumeMixer {
+    var hasActiveTaps: Bool { !taps.isEmpty }
     private var taps: [String: AppVolumeTap] = [:]
     private(set) var lastError: String?
 

@@ -221,6 +221,7 @@ private let english: [String: String] = [
     "È disponibile MenuStats %@": "MenuStats %@ is available",
     "Scarica": "Download",
     "Apri le schede con ⌥⌘1…8": "Open tabs with ⌥⌘1…8",
+    "Riavvia dopo 30 s di inattività": "Restart after 30 s of inactivity",
     "Cerca aggiornamenti ora…": "Check for Updates Now…",
     "Controlla gli aggiornamenti": "Check for updates",
     "Salva le impostazioni in un file o caricale su un altro Mac.": "Save your settings to a file or load them on another Mac.",
