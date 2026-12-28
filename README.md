@@ -2,6 +2,8 @@
 
 <h1 align="center">MenuStats</h1>
 
+<p align="center"><a href="https://github.com/mdrzn/menustats/releases"><img height="20" src="https://img.shields.io/github/downloads/mdrzn/menustats/total?color=2ea44f" alt="Release downloads"></a></p>
+
 <p align="center">A free, open-source system monitor for the macOS menu bar, made for people who build things.<br>
 Resources, apps, ports, AI agents, per-app volume and keep-awake in one panel.</p>
 
