@@ -1,6 +1,6 @@
 <p align="center"><img src="docs/logo.png" width="96" alt="MenuStats logo"></p>
 
-<h1 align="center">MenuStats <a href="https://github.com/mdrzn/menustats/releases"><img align="right" height="20" src="https://img.shields.io/github/downloads/mdrzn/menustats/total?color=2ea44f" alt="Release downloads"></a></h1>
+<h1 align="center"><a href="https://github.com/mdrzn/menustats/releases"><img align="right" height="20" src="https://img.shields.io/github/downloads/mdrzn/menustats/total?color=2ea44f" alt="Release downloads"></a> <a href="README.it.md" title="Italiano"><img align="right" width="22" height="22" src="https://github.githubassets.com/images/icons/emoji/unicode/1f1ee-1f1f9.png?v8" alt="IT"></a><a href="README.md" title="English"><img align="right" width="22" height="22" src="https://github.githubassets.com/images/icons/emoji/unicode/1f1ec-1f1e7.png?v8" alt="EN"></a>&nbsp; MenuStats</h1>
 
 <p align="center">A free, open-source system monitor for the macOS menu bar, made for people who build things.<br>
 Resources, apps, ports, AI agents, per-app volume and keep-awake in one panel.</p>
